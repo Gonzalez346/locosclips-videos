@@ -22,6 +22,8 @@ while True:
     if nx is None: print("Cola vacía"); break
     espera = (nx - datetime.datetime.now(UTC)).total_seconds() + 20
     if time.time() + max(0, espera) > FIN:
+        if FIN - time.time() > 120:
+            time.sleep(min(600, FIN - time.time() - 60)); continue   # espera dentro de esta ejecución, revisando cambios
         print("Siguiente evento", nx, "fuera de esta ejecución; encadeno otra"); open(".seguir", "w").write("1"); break
     print("Esperando hasta", nx, flush=True)
     time.sleep(min(max(0, espera), 600))  # revisa cambios cada 10 min como máximo
