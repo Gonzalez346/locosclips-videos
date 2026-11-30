@@ -72,6 +72,7 @@ else:
 ADELANTO = datetime.timedelta(minutes=90)   # se sube en OCULTO 90 min antes para que YouTube lo analice
 LISTAS = {
     "Historias reales increíbles": "Historias reales tan raras que parecen inventadas: robos, soldados olvidados, supervivientes y personajes que cambiaron la historia. Un vídeo nuevo cada día.",
+    "Trucos geniales de la historia": "Gente que hizo algo que parecía absurdo… y resultó ser un truco genial. Historias reales en menos de un minuto. Un vídeo nuevo cada día.",
     "Récords y casos insólitos": "Récords imposibles y casos insólitos de la vida real y del deporte: lo que pasó de verdad, contado en menos de un minuto. Un vídeo nuevo cada día.",
 }
 def jload(p, d):
