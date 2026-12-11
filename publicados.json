@@ -135,6 +135,8 @@
   "url": "https://www.youtube.com/watch?v=6v-MWMoIHgA",
   "privacidad_pedida": "public",
   "privacidad_devuelta": "public",
-  "publicado_utc": "2026-12-11T20:00:54.489220+00:00"
+  "publicado_utc": "2026-12-11T20:00:54.489220+00:00",
+  "privacidad_actual": "public",
+  "estado_subida": "processed"
  }
 ]

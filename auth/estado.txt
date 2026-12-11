@@ -1,1 +1,8 @@
-2026-12-11 20:00 UTC — Publicado: Se rieron de su tubería con BUCLES… hasta que el desierto habló 🌵 → 6v-MWMoIHgA
+2026-12-11 20:03 UTC — ERROR portada 6v-MWMoIHgA: 403 {
+  "error": {
+    "code": 403,
+    "message": "The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
+    "errors": [
+      {
+        "message": "The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
+        "domain": "you
