@@ -104,6 +104,20 @@ def a_lista(video_id, nombre):
     except urllib.error.HTTPError as e:
         log("No pude añadir a la lista:", e.code, e.read()[:200])
 
+# 3z) Portadas (auth/portadas.json: [{"id": ..., "file": "auth/portadas/x.jpg"}])
+pt = jload("auth/portadas.json", [])
+if pt:
+    for p in pt:
+        try:
+            req = urllib.request.Request("https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=" + p["id"],
+                                         data=open(p["file"], "rb").read(), method="POST",
+                                         headers={"Authorization": "Bearer " + AT, "Content-Type": "image/jpeg"})
+            with urllib.request.urlopen(req, timeout=120) as r: r.read()
+            status("Portada puesta: %s" % p["id"])
+        except urllib.error.HTTPError as e:
+            status("ERROR portada %s: %s %s" % (p["id"], e.code, e.read()[:300].decode(errors="ignore")))
+    os.remove("auth/portadas.json")
+
 # 3a) Ajustes puntuales a vídeos ya subidos (auth/ajustes.json)
 aj = jload("auth/ajustes.json", [])
 if aj:

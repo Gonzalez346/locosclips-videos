@@ -4,7 +4,7 @@ on:
     - cron: "*/15 * * * *"
   workflow_dispatch:
   push:
-    paths: ["cola/**", "auth/code.txt", "auth/client.enc", "auth/ajustes.json", "scripts/yt.py", "scripts/loop.py"]
+    paths: ["cola/**", "auth/code.txt", "auth/client.enc", "auth/ajustes.json", "auth/portadas.json", "scripts/yt.py", "scripts/loop.py"]
 permissions:
   contents: write
   actions: write
