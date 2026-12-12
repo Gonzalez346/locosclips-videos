@@ -21,4 +21,4 @@ async def main(src, voice, rate):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    asyncio.run(main(a[0], a[1] if len(a) > 1 else "es-MX-JorgeNeural", a[2] if len(a) > 2 else "+8%"))
+    asyncio.run(main(a[0], a[1] if len(a) > 1 else "es-MX-JorgeNeural", a[2] if len(a) > 2 else "+15%"))
