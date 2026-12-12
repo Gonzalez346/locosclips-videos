@@ -1,0 +1,32 @@
+name: Crear voz gratuita
+on:
+  push:
+    paths: ["voz/*.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: voz
+  cancel-in-progress: false
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generar voces que falten
+        run: |
+          pip install -q edge-tts
+          for f in voz/*.txt; do
+            b="${f%.txt}"
+            if [ ! -f "$b.mp3" ] || [ "$f" -nt "$b.mp3" ]; then python3 scripts/tts.py "$f"; fi
+          done
+      - name: Guardar
+        run: |
+          git config user.name "locosclips-bot"
+          git config user.email "locosclips-bot@users.noreply.github.com"
+          git add voz
+          if ! git diff --cached --quiet; then
+            git commit -m "Voz generada [skip ci]"
+            for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin main && break; sleep 5; done
+          fi
