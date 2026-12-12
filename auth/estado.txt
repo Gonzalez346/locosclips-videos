@@ -1,8 +1,4 @@
-2026-12-11 20:03 UTC — ERROR portada 6v-MWMoIHgA: 403 {
-  "error": {
-    "code": 403,
-    "message": "The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
-    "errors": [
-      {
-        "message": "The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
-        "domain": "you
+2026-12-12 23:04 UTC — PERMISO CADUCADO: hay que volver a autorizar (enlace en auth/url.txt). {
+  "error": "invalid_grant",
+  "error_description": "Token has been expired or revoked."
+}
