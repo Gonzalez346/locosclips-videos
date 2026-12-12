@@ -30,6 +30,9 @@ if not os.path.exists("auth/client.enc"):
     log("Faltan las credenciales de Google (auth/client.enc)."); sys.exit(0)
 client = json.loads(dec("auth/client.enc"))
 REDIRECT = "http://127.0.0.1:8080"
+SCOPES = "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/youtube.force-ssl"
+open("auth/url.txt", "w").write("https://accounts.google.com/o/oauth2/v2/auth?" + urllib.parse.urlencode(dict(
+    client_id=client["client_id"], redirect_uri=REDIRECT, response_type="code", scope=SCOPES, access_type="offline", prompt="consent")) + "\n")
 
 # 1) Autorización (una sola vez): canjear el código por un token permanente
 if os.path.exists("auth/code.txt"):
@@ -51,9 +54,20 @@ if os.path.exists("auth/code.txt"):
 
 if not os.path.exists("auth/token.enc"):
     log("Todavía no hay autorización."); sys.exit(0)
-tok = post("https://oauth2.googleapis.com/token", dict(refresh_token=dec("auth/token.enc"), client_id=client["client_id"],
-                                                       client_secret=client["client_secret"], grant_type="refresh_token"))
+try:
+    tok = post("https://oauth2.googleapis.com/token", dict(refresh_token=dec("auth/token.enc"), client_id=client["client_id"],
+                                                           client_secret=client["client_secret"], grant_type="refresh_token"))
+except urllib.error.HTTPError as e:
+    status("PERMISO CADUCADO: hay que volver a autorizar (enlace en auth/url.txt). %s" % e.read()[:200].decode(errors="ignore")); sys.exit(0)
 AT = tok["access_token"]
+
+def comentar(video_id, texto):
+    try:
+        api("POST", "https://www.googleapis.com/youtube/v3/commentThreads?part=snippet", AT,
+            {"snippet": {"videoId": video_id, "topLevelComment": {"snippet": {"textOriginal": texto}}}})
+        log("Comentario publicado en", video_id); return True
+    except urllib.error.HTTPError as e:
+        log("No pude comentar:", e.code, e.read()[:300].decode(errors="ignore")); return False
 
 # 2) Comprobar el estado de los últimos publicados (por si YouTube los bloquea en privado)
 if os.path.exists("publicados.json"):
@@ -180,4 +194,7 @@ for mf in sorted(glob.glob("cola/*.json")):
                     "privacidad_devuelta": res.get("status", {}).get("privacyStatus"), "publicado_utc": now.isoformat()})
         jsave("publicados.json", pub)
         status("Publicado: %s → %s" % (m["title"], res["id"]))
+    if m.get("comentario"):
+        ok = comentar(res["id"], m["comentario"])
+        status(open("auth/estado.txt").read().split(" — ",1)[-1].strip() + (" · comentario publicado" if ok else " · ERROR al comentar"))
     os.remove(vid); os.remove(mf)
