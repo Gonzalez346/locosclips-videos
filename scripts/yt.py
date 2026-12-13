@@ -118,6 +118,18 @@ def a_lista(video_id, nombre):
     except urllib.error.HTTPError as e:
         log("No pude añadir a la lista:", e.code, e.read()[:200])
 
+# 3y) Borrar vídeos (auth/borrar.json: ["id", ...])
+bo = jload("auth/borrar.json", [])
+if bo:
+    for vid_id in bo:
+        try:
+            api("DELETE", "https://www.googleapis.com/youtube/v3/videos?id=" + vid_id, AT)
+            pub = [p for p in pub if p["id"] != vid_id]; jsave("publicados.json", pub)
+            status("Borrado: %s" % vid_id)
+        except urllib.error.HTTPError as e:
+            status("ERROR borrando %s: %s %s" % (vid_id, e.code, e.read()[:300].decode(errors="ignore")))
+    os.remove("auth/borrar.json")
+
 # 3z) Portadas (auth/portadas.json: [{"id": ..., "file": "auth/portadas/x.jpg"}])
 pt = jload("auth/portadas.json", [])
 if pt:
