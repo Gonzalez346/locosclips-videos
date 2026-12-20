@@ -1,1 +1,4 @@
-2026-12-13 17:00 UTC — Publicado (oculto → público): Pusieron una flecha para salvar el árbol… y chocaban MÁS 🌳 → ZsqRDtsm30s
+2026-12-20 01:21 UTC — PERMISO CADUCADO: hay que volver a autorizar (enlace en auth/url.txt). {
+  "error": "invalid_grant",
+  "error_description": "Token has been expired or revoked."
+}
