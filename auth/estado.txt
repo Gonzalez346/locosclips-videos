@@ -1,4 +1,4 @@
-2026-12-25 15:59 UTC — PERMISO CADUCADO: hay que volver a autorizar (enlace en auth/url.txt). {
+2026-12-25 21:15 UTC — PERMISO CADUCADO: hay que volver a autorizar (enlace en auth/url.txt). {
   "error": "invalid_grant",
   "error_description": "Token has been expired or revoked."
 }
