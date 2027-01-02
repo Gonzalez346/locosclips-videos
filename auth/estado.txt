@@ -1,4 +1,4 @@
-2027-01-01 22:46 UTC — PERMISO CADUCADO: hay que volver a autorizar (enlace en auth/url.txt). {
+2027-01-02 03:08 UTC — PERMISO CADUCADO: hay que volver a autorizar (enlace en auth/url.txt). {
   "error": "invalid_grant",
   "error_description": "Bad Request"
 }
